@@ -1,0 +1,15 @@
+# Include your project-specific ignores in this file
+# Read about how to use .gitignore: https://help.github.com/articles/ignoring-files
+# Useful .gitignore templates: https://github.com/github/gitignore
+node_modules
+dist
+.cache
+# --- Bu projeye eklenenler ---
+# IntelliJ ayarları (kişisel, bilgisayara özel yollar içerir)
+.idea/
+*.iml
+# Claude Code'un yerel proje notları (başka bir iş projesine de değiniyor, herkese açık depoya gitmesin)
+CLAUDE.md
+# Windows'un otomatik oluşturduğu dosyalar
+Thumbs.db
+desktop.ini

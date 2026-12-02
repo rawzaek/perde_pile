@@ -1,0 +1,257 @@
+/* pile.css — Yumuşak görünüm: bebek mavisi zemin, yuvarlak "balon" kutular.
+   Renkler en üstte değişken olarak tanımlı; rengi değiştirmek için sadece buraya bak. */
+
+:root {
+  --zemin: #d9ecfa;        /* bebek mavisi sayfa arka planı */
+  --kutu: #ffffff;         /* kartların rengi */
+  --yazi: #1f3347;         /* ana yazı: koyu lacivert (zeminde okunur) */
+  --yazi-soluk: #4a6076;   /* ikincil yazı */
+  --ana: #2f6fb3;          /* Hesapla düğmesi: zeminden koyu mavi */
+  --ana-yazi: #ffffff;
+  --pembe: #fbd3df;        /* açık pembe: Sil düğmeleri */
+  --pembe-yazi: #8f1d3f;   /* pembe düğme üzerindeki yazı */
+  --acik-mavi: #e8f3fc;    /* kutu içi alanlar ve ikincil düğme */
+  --hata: #b3261e;
+  --golge: 0 6px 18px rgba(47, 111, 179, 0.12);  /* hafif mavi gölge */
+}
+
+* {
+  box-sizing: border-box;  /* kutu genişliği kenarlık ve iç boşluğu da kapsasın */
+}
+
+/* hidden özelliği olan öğe, display:flex gibi kurallara rağmen gizli kalsın */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--zemin);
+  color: var(--yazi);
+}
+
+main {
+  max-width: 480px;      /* telefonda tam genişlik, geniş ekranda ortada dar sütun */
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  text-align: center;
+}
+
+/* Form: yuvarlak beyaz kart */
+form {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: var(--kutu);
+  border-radius: 28px;
+  box-shadow: var(--golge);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: var(--acik-mavi);
+  color: var(--yazi);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--ana);  /* seçili kutuyu belli et */
+}
+
+/* Tüm düğmeler: hap biçimli. Renk sınıflarla verilir. */
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ana);
+  color: var(--ana-yazi);
+  cursor: pointer;
+}
+
+button.sil {
+  background: var(--pembe);
+  color: var(--pembe-yazi);
+}
+
+button.ikincil {
+  background: var(--acik-mavi);
+  color: var(--ana);
+}
+
+#sonuc {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--kutu);
+  border-radius: 28px;
+  box-shadow: var(--golge);
+}
+
+/* Ana ölçüler: kumaşa çizerken bakılan üç büyük kutu */
+.olculer {
+  display: grid;
+  gap: 10px;
+}
+
+.olcu {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--acik-mavi);
+  border-radius: 22px;
+}
+
+.sira {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ana);
+  color: var(--ana-yazi);
+  font-weight: 700;
+}
+
+.etiket {
+  font-size: 0.9rem;
+  color: var(--yazi-soluk);
+}
+
+.deger {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.olcu .not {
+  font-size: 0.8rem;
+  color: var(--yazi-soluk);
+}
+
+/* Alttaki küçük bilgi bölümü */
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;  /* sol: etiket, sağ: değer */
+  gap: 8px 12px;
+  margin: 0;
+}
+
+dl.ayrinti {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid var(--acik-mavi);
+  font-size: 0.9rem;
+}
+
+dt {
+  color: var(--yazi-soluk);
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.hata {
+  margin: 0 0 8px;
+  color: var(--hata);
+  font-weight: 600;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* ---- Kaydedilenler listesi (ul kuralından sonra gelmeli, onu ezer) ---- */
+
+#liste {
+  margin-top: 28px;
+}
+
+.liste-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#liste h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.liste-baslik button {
+  padding: 8px 16px;
+}
+
+/* "Tüm kayıtlar silinsin mi?" kutusu */
+.onay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background: var(--kutu);
+  border-radius: 24px;
+  box-shadow: var(--golge);
+}
+
+.onay span {
+  flex: 1 1 100%;
+  font-weight: 600;
+}
+
+.onay button {
+  padding: 8px 16px;
+}
+
+.kayitlar {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+li.kayit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--kutu);
+  border-radius: 24px;
+  box-shadow: var(--golge);
+}
+
+.ozet {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--yazi-soluk);
+}
+
+li.kayit button.sil {
+  flex: none;
+  padding: 8px 16px;
+}

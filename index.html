@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <!-- Telefonda sayfanın küçülmeden, ekran genişliğinde görünmesini sağlar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pile Hesabı</title>
+  <meta name="description" content="Perde pile hesaplama">
+
+  <!-- css/style.css şablonla gelen hazır temel stildir, dokunulmadı. Bizim stilimiz pile.css'te. -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pile.css">
+
+  <!-- Simge yolları "/" ile değil göreli yazıldı: GitHub Pages'te alt adreste de çalışsın diye -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#d9ecfa">
+</head>
+
+<body>
+  <main>
+    <h1>Pile Hesabı</h1>
+
+    <form id="hesapFormu">
+      <label>
+        Pile türü
+        <select id="pileTuru"></select>
+      </label>
+
+      <label>
+        Başlangıç ölçüsü (cm)
+        <!-- type="text" + inputmode="decimal": telefonda sayı klavyesi açılır, virgül de yazılabilir -->
+        <input id="baslangic" type="text" inputmode="decimal" autocomplete="off" required>
+      </label>
+
+      <label>
+        Bitiş ölçüsü (cm)
+        <input id="bitis" type="text" inputmode="decimal" autocomplete="off" required>
+      </label>
+
+      <button type="submit">Hesapla</button>
+    </form>
+
+    <!-- Sonuç buraya yazılır; hesaplanana kadar gizli -->
+    <section id="sonuc" hidden></section>
+
+    <!-- Kaydedilen hesaplar (telefonda saklanır, hesap açmak gerekmez) -->
+    <section id="liste">
+      <div class="liste-baslik">
+        <h2>Kaydedilenler</h2>
+        <!-- Kayıt varsa görünür; basınca önce onay sorusu çıkar -->
+        <button type="button" id="tumunuSil" class="sil" hidden>Tümünü sil</button>
+      </div>
+
+      <div id="silOnayi" class="onay" hidden>
+        <span>Tüm kayıtlar silinsin mi?</span>
+        <button type="button" id="onayEvet" class="sil">Evet, sil</button>
+        <button type="button" id="onayHayir" class="ikincil">Vazgeç</button>
+      </div>
+
+      <p id="depoUyarisi" class="hata" hidden></p>
+      <p id="listeBos">Henüz kayıt yok.</p>
+      <ul id="kayitListesi" class="kayitlar"></ul>
+    </section>
+  </main>
+
+  <!-- Sıra önemli: önce hesap, sonra kayıt, en son ekran kodu. Webpack kullanmıyoruz, dosyalar olduğu gibi yüklenir. -->
+  <script src="js/hesap.js"></script>
+  <script src="js/depo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
